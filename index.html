@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SpeakFarm</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Thambi+2:wght@600;800&family=Hind+Madurai:wght@400;600;700&display=swap">
+<style>
+:root{--bg:#f3f1e4;--card:#fff;--ink:#17261a;--mut:#56654f;--g:#1d6a33;--g2:#34994f;--btn:#1d6a33;--am:#f0a500;--amb:#fff0bd;--bd:#cfc9a6;--hd:#1d6a33;--red:#b3261e;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f170f;--card:#182218;--ink:#f0f5e6;--mut:#a8b79f;--g:#62c680;--g2:#3a9b57;--btn:#2b8a47;--amb:#4a3900;--bd:#3a4a36;--hd:#14301b}}
+:root[data-theme="dark"]{--bg:#0f170f;--card:#182218;--ink:#f0f5e6;--mut:#a8b79f;--g:#62c680;--g2:#3a9b57;--btn:#2b8a47;--amb:#4a3900;--bd:#3a4a36;--hd:#14301b}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.4 system-ui,"Noto Sans Tamil",sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--hd);z-index:10}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--hd);color:#fff;padding:10px 12px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+header b{font-size:20px}.seg{display:flex;gap:6px}
+.seg button{min-height:46px;border:0;border-radius:12px;padding:0 14px;font:inherit;font-weight:700;background:rgba(255,255,255,.18);color:#fff;cursor:pointer}
+.seg button.on{background:#fff;color:#14301b}
+main{max-width:520px;margin:0 auto;padding:12px}
+h2{font-size:18px;margin:18px 0 8px;display:flex;align-items:center;gap:8px}
+.live{width:10px;height:10px;border-radius:50%;background:var(--red);animation:bl 1.2s infinite}
+.card{background:var(--card);border:2px solid var(--bd);border-radius:16px;padding:12px;margin:8px 0}
+.bubble{background:var(--g);color:#fff;border-radius:18px 18px 18px 4px;padding:12px 14px;margin:6px 0}
+:root[data-theme="dark"] .bubble,:root:not([data-theme="light"]) .bubble{background:var(--btn)}
+.bubble .p{font-size:19px;font-weight:700}.bubble .s{opacity:.9;font-size:15px;margin-top:2px}.who{font-size:14px;opacity:.85}
+.b{min-height:54px;border:0;border-radius:14px;font:inherit;font-weight:800;padding:0 16px;background:var(--btn);color:#fff;cursor:pointer}
+.b.am{background:var(--am);color:#2b1d00}.b.o{background:transparent;color:var(--ink);border:2px solid var(--bd)}.b.sm{min-height:40px;margin-top:8px;font-size:15px}
+.row{display:flex;gap:8px;margin:8px 0}.row>*{flex:1;min-width:0}
+select,input{width:100%;min-height:50px;border-radius:12px;border:2px solid var(--bd);background:var(--card);color:var(--ink);font:inherit;padding:0 10px}
+.mw{padding:30px 0 10px;text-align:center}
+#mic{width:176px;height:176px;border-radius:50%;border:0;color:#fff;font-size:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;margin:auto;cursor:pointer;background:radial-gradient(circle at 35% 30%,var(--g2),var(--btn));box-shadow:0 8px 24px rgba(0,0,0,.3)}
+#mic span{font-size:19px;font-weight:800}
+#mic::before,#mic::after{content:"";position:absolute;inset:0;border-radius:50%;border:4px solid var(--am);animation:pulse 2.2s infinite;opacity:0}
+#mic::after{animation-delay:1.1s}
+#mic.on{background:radial-gradient(circle at 35% 30%,#e8603a,#b3261e)}#mic.on::before,#mic.on::after{animation-duration:.9s;border-color:#e8603a}
+@keyframes pulse{0%{transform:scale(1);opacity:.9}100%{transform:scale(1.5);opacity:0}}
+@keyframes bl{50%{opacity:.3}}@keyframes spin{to{transform:rotate(360deg)}}
+.wave{display:flex;gap:3px;justify-content:center;align-items:center;height:48px;margin-top:14px}
+.wave i{width:5px;height:6px;border-radius:3px;background:var(--g);transition:height .1s}
+#mstat{color:var(--mut);font-weight:600;min-height:24px}
+.tx{font-size:16px}.nm{font-size:13px;color:var(--mut);margin-top:4px;word-break:break-word}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+.chip{border:2px solid var(--bd);background:var(--card);border-radius:14px;padding:10px;text-align:left;font:inherit;color:var(--ink);cursor:pointer;min-height:76px}
+.chip small{display:block;color:var(--mut);font-weight:700}.chip b{font-size:19px}
+.chip.empty{border-style:dashed;color:var(--mut)}.chip.empty b{font-size:15px;font-weight:600}
+.chip.low{border-color:var(--am);background:var(--amb);border-width:3px}
+.edit{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.edit input{flex:1;min-width:120px}.edit .b{min-height:50px}
+.radar{width:190px;height:190px;margin:12px auto;border-radius:50%;border:3px solid var(--g);position:relative;overflow:hidden;background:radial-gradient(circle,transparent 30%,rgba(52,153,79,.35) 31% 32%,transparent 33% 62%,rgba(52,153,79,.35) 63% 64%,transparent 65%)}
+.radar::after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(rgba(52,153,79,.6),transparent 35%);animation:spin 1.4s linear infinite}
+.dot{position:absolute;width:13px;height:13px;border-radius:50%;background:var(--am);animation:bl 1s infinite;z-index:2}
+.hc{display:flex;gap:10px;align-items:flex-start}
+.av{flex:none;width:46px;height:46px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;font-weight:800;font-size:20px}
+:root:not([data-theme="light"]) .av{background:var(--btn)}
+.hc .m{flex:1;min-width:0}.hc .n{font-weight:800;font-size:18px}.sub{color:var(--mut);font-size:15px}
+.tr{display:inline-block;font-size:13px;font-weight:700;background:var(--amb);border-radius:8px;padding:2px 8px;margin-top:4px}
+.st{flex:none;font-size:14px;font-weight:800;border-radius:10px;padding:4px 10px;background:var(--amb)}
+.st.R{animation:bl 1s infinite}.st.A{background:var(--btn);color:#fff}.st.X{background:var(--bd);color:var(--ink)}
+.cta{display:flex;gap:8px;margin-top:8px}.cta a{flex:1;text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:12px;font-weight:800;background:var(--btn);color:#fff}
+.cta a.w{background:#1ea952}
+.hint{color:var(--mut);padding:8px 2px}.lb{font-weight:700;color:var(--mut);display:block;margin:8px 0 4px}
+.foot{color:var(--mut);font-size:13px;text-align:center;margin:20px 0 10px}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--am);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important}}
+</style>
+<style>
+:root{--bg:#eef2dc;--card:#fffdf4;--ink:#1d2a12;--mut:#52623f;--g:#14532d;--g2:#2f8f4a;--btn:#14653a;--am:#f2a900;--amb:#ffe9a8;--bd:#c6cf9f;--hd:#14532d;--s1:#ffb36b;--s2:#ffe8a3;--t1:#7bb661;--t2:#3f9a52;--t3:#1d6a3a;--palm:#17361f;--ht:#3a1d00}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1610;--card:#16231a;--ink:#eef6df;--mut:#a3b695;--g:#7ad08f;--g2:#3a9b57;--btn:#2b8a47;--amb:#4a3a00;--bd:#2f4531;--hd:#0f2a18;--s1:#1f2b57;--s2:#e08a4a;--t1:#2d6a3c;--t2:#1f5130;--t3:#143a22;--palm:#07120a;--ht:#fff1d6}}
+:root[data-theme="dark"]{--bg:#0d1610;--card:#16231a;--ink:#eef6df;--mut:#a3b695;--g:#7ad08f;--g2:#3a9b57;--btn:#2b8a47;--amb:#4a3a00;--bd:#2f4531;--hd:#0f2a18;--s1:#1f2b57;--s2:#e08a4a;--t1:#2d6a3c;--t2:#1f5130;--t3:#143a22;--palm:#07120a;--ht:#fff1d6}
+body{font-family:"Hind Madurai","Noto Sans Tamil",system-ui,sans-serif;background:var(--bg) repeating-linear-gradient(180deg,transparent 0 46px,rgba(47,143,74,.07) 46px 48px)}
+h2,.b,.chip b,#mic span,header b,.hc .n,.ht p,.st{font-family:"Baloo Thambi 2","Hind Madurai",system-ui,sans-serif}
+.hero{position:relative;height:210px;overflow:hidden;background:var(--s1)}
+.hero svg{position:absolute;inset:0;width:100%;height:100%}
+.sunr{animation:rise 1.8s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{transform:translateY(70px);opacity:.2}}
+.ht{position:absolute;left:0;right:0;top:16px;max-width:520px;margin:auto;padding:0 16px}
+.ht p{margin:0;font-size:31px;line-height:1.05;font-weight:800;color:var(--ht);max-width:62%}
+.ht small{display:block;margin-top:6px;font-weight:700;color:var(--ht);opacity:.85}
+header{box-shadow:0 4px 0 rgba(0,0,0,.18)}header b{font-size:22px}
+.seg{background:rgba(0,0,0,.28);padding:4px;border-radius:999px}
+.seg button{border-radius:999px;background:transparent;font-family:inherit}.seg button.on{background:var(--am);color:#2b1d00}
+h2{font-size:22px;color:var(--g)}
+h2::after{content:"";flex:1;height:6px;border-radius:3px;background:repeating-linear-gradient(90deg,var(--g2) 0 8px,transparent 8px 14px);opacity:.4}
+.bubble{position:relative;padding-left:66px;border-radius:24px 24px 24px 6px;box-shadow:0 5px 0 rgba(0,0,0,.2)}
+.bubble::before{content:"🌾";position:absolute;left:12px;top:12px;width:42px;height:42px;border-radius:50%;background:var(--am);display:grid;place-items:center;font-size:22px}
+.b{border-radius:16px;box-shadow:0 5px 0 rgba(0,0,0,.28);transition:transform .08s,box-shadow .08s}
+.b:active{transform:translateY(4px);box-shadow:0 1px 0 rgba(0,0,0,.28)}.b.am{box-shadow:0 5px 0 #a87000}
+.mw{padding:46px 0 10px}
+#mic{isolation:isolate;width:168px;height:168px;color:#3a1d00;border:6px solid #fff3c4;background:radial-gradient(circle at 38% 32%,#ffe27a,#f2a900 70%,#e08600);box-shadow:0 10px 0 rgba(0,0,0,.18),0 0 40px rgba(242,169,0,.55)}
+#mic::before{inset:-30px;border:0;border-radius:50%;z-index:-1;opacity:1;background:repeating-conic-gradient(var(--am) 0 7deg,transparent 7deg 22.5deg);-webkit-mask:radial-gradient(circle closest-side,transparent 74%,#000 75%,#000 99%,transparent 100%);mask:radial-gradient(circle closest-side,transparent 74%,#000 75%,#000 99%,transparent 100%);animation:spin 36s linear infinite}
+#mic.on{color:#fff;border-color:#ffe3dc;background:radial-gradient(circle at 38% 32%,#ff8a6b,#d9381e)}
+#mic.on::before{background:repeating-conic-gradient(#ff6a4a 0 7deg,transparent 7deg 22.5deg);animation:spin 4s linear infinite}
+.wave i{width:6px;background:linear-gradient(var(--am),var(--g2))}
+.chip{border-radius:8px 20px 8px 20px;box-shadow:0 4px 0 var(--bd);position:relative}
+.chip::after{content:"";position:absolute;right:12px;top:10px;width:9px;height:9px;border-radius:50%;background:var(--bg);box-shadow:inset 0 1px 2px rgba(0,0,0,.45)}
+.chip small:first-child::before{margin-right:5px}
+.chip[data-k="task"] small:first-child::before{content:"🌱"}.chip[data-k="n"] small:first-child::before{content:"👥"}.chip[data-k="when"] small:first-child::before{content:"⏰"}.chip[data-k="loc"] small:first-child::before{content:"📍"}.chip[data-k="rate"] small:first-child::before{content:"💰"}
+.chip.low{box-shadow:0 4px 0 var(--am)}
+.card{border-radius:18px;box-shadow:0 4px 0 var(--bd)}
+.hc{border-left:8px solid var(--g2)}.av{box-shadow:0 0 0 3px var(--am)}
+.foot{padding-top:6px;border-top:6px dotted var(--bd)}
+</style></head><body>
+<div class="hero"><svg viewBox="0 0 520 210" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--s1)"/><stop offset="1" style="stop-color:var(--s2)"/></linearGradient><radialGradient id="gl"><stop offset="0" stop-color="#fff6c8" stop-opacity=".9"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient></defs><rect width="520" height="210" fill="url(#sk)"/><g class="sunr"><circle cx="400" cy="108" r="74" fill="url(#gl)"/><circle cx="400" cy="108" r="30" fill="#ffb300"/></g><path d="M250 52q9-9 18 0M278 40q8-7 16 0M300 60q7-6 14 0" stroke="var(--ht)" stroke-width="2" fill="none" opacity=".55"/><path d="M0 140Q120 110 260 135T520 125V210H0Z" fill="var(--t1)"/><path d="M0 160Q140 135 280 158T520 150V210H0Z" fill="var(--t2)"/><path d="M0 184Q160 162 300 182T520 177V210H0Z" fill="var(--t3)"/><g stroke="rgba(255,255,255,.25)" fill="none" stroke-width="2"><path d="M0 170Q140 147 280 168T520 161"/><path d="M0 195Q160 173 300 193T520 188"/></g><path d="M455 165Q461 125 451 88" stroke="var(--palm)" stroke-width="5" fill="none"/><path d="M451 88Q428 74 405 90Q431 82 451 88ZM451 88Q475 70 501 84Q475 80 451 88ZM451 88Q443 64 459 52Q453 70 451 88Z" fill="var(--palm)"/><path d="M40 175Q46 140 38 112" stroke="var(--palm)" stroke-width="4" fill="none"/><path d="M38 112Q18 100 0 114Q22 106 38 112ZM38 112Q58 96 80 108Q58 104 38 112Z" fill="var(--palm)"/></svg><div class="ht"><p>Sollunga — aal varuvaanga.</p><small>Speak it. Help arrives.</small></div></div>
+<header><b>🌾 SpeakFarm</b>
+<div class="seg"><button class="on" data-role="farmer">🧑‍🌾 I Need Help</button><button data-role="helper">🙋 I Am Free</button></div></header>
+<main>
+<div id="farmer">
+<div class="bubble" id="bubble"></div>
+<div class="row"><select id="lang" aria-label="Speech language"><option value="ta-IN">Tamil / Tanglish</option><option value="en-IN">English (India)</option><option value="hi-IN">Hindi / Hinglish</option></select>
+<select id="samples" aria-label="Sample voice request"></select></div>
+<div class="mw"><button id="mic" aria-label="Tap and speak">🎤<span>Tap &amp; Speak</span></button>
+<div class="wave" id="wave"></div><div id="mstat">Tap the mic and speak</div></div>
+<div class="row"><input id="typed" placeholder="…or type what you’d say"><button class="b" id="send" style="flex:none">Send</button></div>
+<div class="card tx" id="tx" hidden></div>
+<div class="chips" id="chips"></div>
+<div id="edit"></div><div id="q"></div><div id="radar"></div>
+<h2><span class="live"></span>Matched Helpers Nearby</h2><div id="feed"></div><div id="done"></div>
+</div>
+<div id="helper" hidden><div id="hv"></div></div>
+<p class="foot">Prototype · mock helpers around Arasur, Coimbatore · no real calls are made</p>
+</main>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const H=[
+{id:1,name:"Murugan",skill:"Paddy & Weeding Worker",tags:["weeding","harvesting","irrigation"],km:1.8,vil:"Arasur",rate:"₹500/day",t:1,m:1,r:4.8,j:42,tel:"919000000001"},
+{id:2,name:"Kavitha",skill:"Transplanting Team Lead",tags:["transplanting","weeding","irrigation"],km:2.5,vil:"Kannampalayam",rate:"₹550/day",t:1,m:1,r:4.9,j:67,tel:"919000000002"},
+{id:3,name:"Senthil",skill:"Borewell & Pump Mechanic",tags:["borewell"],km:3.2,vil:"Sulur",rate:"₹800/visit",t:1,m:1,r:4.7,j:35,tel:"919000000003"},
+{id:4,name:"Kumar",skill:"Mini Tractor & Sprayer",tags:["tractor","spraying"],km:4.0,vil:"Neelambur",rate:"₹1,200/day",t:0,m:0,r:4.6,j:28,tel:"919000000004"},
+{id:5,name:"Selvam",skill:"Weeding & Harvest Worker",tags:["weeding","harvesting","irrigation"],km:3.6,vil:"Pallapalayam",rate:"₹480/day",t:1,m:1,r:4.5,j:19,tel:"919000000005"},
+{id:6,name:"Karthik",skill:"Field Worker",tags:["weeding","transplanting","harvesting","irrigation"],km:5.1,vil:"Chinniyampalayam",rate:"₹450/day",t:1,m:1,r:4.4,j:12,tel:"919000000006"}];
+const SAMPLES=[
+["Tanglish – weeding (clear)","Naalaikku kaalaiyila 7 manikku 3 aal venum, kalai edukka, oru aalukku 500 rooba",null],
+["Tanglish – missing time & wage","3 aal venum kalai edukka",null],
+["English – urgent borewell","My borewell pump motor is jammed, need a mechanic near Arasur within 2 hours",null],
+["Hinglish – irrigation","Kal subah 6 baje 4 mazdoor chahiye sinchai ke liye, 400 rupaye",null],
+["Noisy – wind (low confidence)","Naalaikku kaalaiyila 7 manikku 3 aal venum, kalai edukka, oru aalukku 500 rooba",{when:.52,rate:.64}]];
+// ---- Code-mixed normalizer (Tanglish / Hinglish -> canonical tokens)
+const NW={oru:1,ondru:1,ek:1,one:1,rendu:2,irandu:2,two:2,moonu:3,moondru:3,teen:3,three:3,naalu:4,char:4,chaar:4,four:4,anju:5,paanch:5,five:5,aaru:6,chhe:6,six:6,ezhu:7,saat:7,seven:7,ettu:8,aath:8,eight:8,pathu:10,das:10,ten:10};
+const RX=[[/aalukku|aalaiku|per head|each person|ஆளுக்கு/g," perperson "],
+[/\b(aal|aalu|aatkal|mazdoor|mazdur|majdoor|labou?rers?|workers?|people|persons?)\b|ஆள்|ஆட்கள்/g," worker "],
+[/\b(kalai|nindai|weeding|weed)\b|களை/g," weeding "],
+[/\b(thanni|sinchai|irrigation|watering)\b|தண்ணீர்|தண்ணி/g," irrigation "],
+[/\b(naalaikku|naalaiku|naalai|naale|kal|tomorrow)\b|நாளைக்கு/g," tomorrow "],
+[/\b(innaikku|inniku|aaj|today)\b|இன்னைக்கு/g," today "],
+[/₹|\b(rooba|ruba|rubai|rupaye|rupaiya|rupees?|rs)\b\.?|ரூபாய்/g," ₹ "],
+[/\b(manikku|mani|baje|oclock|o'clock)\b|மணிக்கு|மணி/g," oclock "],
+[/\b(kaalaiyila|kaalaiyil|kaalai|subah|morning)\b|காலை/g," morning "],
+[/\b(saayangalam|shaam|evening)\b|மாலை/g," evening "]];
+function norm(raw){let t=" "+raw.toLowerCase()+" ";RX.forEach(([r,s])=>t=t.replace(r,s));t=t.replace(/\b[a-z]+\b/g,w=>NW[w]??w);return t.replace(/\s+/g," ").trim()}
+function detect(x){return /\baal|kalai|naalai|rooba|manikku|venum|thanni|kaalaiyila|[\u0B80-\u0BFF]/i.test(x)?"ta":"en"}
+const TASKS=[["borewell",/borewell|bore well|motor|pump|starter|mechanic|technician/,"Borewell Repair","technician"],
+["tractor",/tractor|uzhavu|ploughing/,"Tractor Work","tractor"],["spraying",/spray|marundhu|pesticide/,"Spraying","sprayer"],
+["transplanting",/transplant|naatru|nadavu|planting/,"Transplanting","worker"],["weeding",/weeding/,"Weeding","worker"],
+["harvesting",/harvest|aruvadai/,"Harvesting","worker"],["irrigation",/irrigation/,"Irrigation","worker"]];
+const G={task:["task","tag","kind"],n:["n"],when:["when","day","dayT","timeT","hrs"],loc:["vil","km"],rate:["rate"]};
+function parse(raw){const t=norm(raw),f={};let m;
+for(const[tag,re,name,kind]of TASKS)if(re.test(t)){f.task=name;f.tag=tag;f.kind=kind;break}
+if(m=t.match(/(\d+)\s*(?:worker|technician|mechanic|tractor|sprayer)/))f.n=+m[1];else if(f.kind&&f.kind!=="worker")f.n=1;
+const hr=t.match(/within\s*(\d+)\s*(?:hour|hr)/),day=/tomorrow/.test(t)?"Tomorrow":/today/.test(t)?"Today":null,ck=t.match(/(\d{1,2})(?::(\d{2}))?\s*(am|pm|oclock)/);let time=null;
+if(ck){let h=+ck[1],ap=ck[3];if(ap==="oclock")ap=/evening/.test(t)?"PM":/morning/.test(t)?"AM":(h>=7&&h<=11?"AM":"PM");time=`${h}:${ck[2]||"00"} ${ap.toUpperCase()}`}
+if(hr){f.hrs=+hr[1];f.when=`Within ${hr[1]} hours`;f.day="today"}else if(day||time){f.dayT=day;f.timeT=time;f.when=[day,time].filter(Boolean).join(", ");f.day=(day||"Today").toLowerCase()}
+if(m=t.match(/\b(arasur|sulur|kannampalayam|neelambur|pallapalayam|chinniyampalayam|coimbatore)\b/))f.vil=m[1][0].toUpperCase()+m[1].slice(1);
+if(m=t.match(/within\s*(\d+)\s*km/))f.km=+m[1];
+if(m=t.match(/₹\s*(\d{2,5})/)||t.match(/(\d{2,5})\s*₹/)||t.match(/(\d{2,5})\s*per/))f.rate=+m[1];
+return f}
+// ---- State
+const S={f:{},conf:{},lang:"ta",stage:"idle",me:1,edit:null,tx:"",norm:"",cfl:null,bubble:null,listening:false,ms:"Tap the mic and speak"};
+let R=null,rec=null,wt=null;
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+// ---- Persona lines (Tanglish + English meaning)
+const kT={worker:"aal",technician:"mechanic",tractor:"tractor",sprayer:"sprayer"},kE=(k,n)=>({worker:n>1?"workers":"worker",technician:"technician",tractor:"tractor",sprayer:"sprayer"})[k];
+const tT={"Weeding":"kalai edukka venum","Transplanting":"naatru nada venum","Harvesting":"aruvadai seyya venum","Irrigation":"thanni paaycha venum","Borewell Repair":"motor repair venum","Tractor Work":"tractor venum","Spraying":"marundhu thelikka venum"};
+function whenT(f){if(f.hrs)return `${f.hrs} mani neratthukkulla`;const d=f.dayT==="Tomorrow"?"Naalaikku":f.dayT==="Today"?"Innaikku":"";let t="";if(f.timeT){const[h,r]=f.timeT.split(" ");t=(r==="AM"?"kaalaiyila ":"saayangalam ")+h.replace(":00","")+" manikku"}return(d+" "+t).trim()}
+function whenE(f){if(f.hrs)return `within ${f.hrs} hours`;return[f.dayT&&f.dayT.toLowerCase(),f.timeT&&(f.dayT?"":"today ")+"at "+f.timeT.replace(":00","")].filter(Boolean).join(" ")}
+const LBL={task:"task",n:"number of people",when:"time",loc:"place",rate:"wage"};
+const LN={
+greet:()=>["Vanakkam! Enna udhavi venum sollunga — aal venuma, tractor venuma, illa motor repair-aa?","Hello! Tell me what help you need — workers, tractor, or motor repair?"],
+ask:()=>["Konjam purila. Aal venuma, tractor venuma, illa motor repair-aa?","I didn’t catch the task. Do you need workers, a tractor, or motor repair?"],
+clarify:(f,miss)=>{const n=f.n!=null?f.n+" ":"";const qT={n:"Evlo aal venum",when:"Eppo varanum",rate:"evlo sambalam tharuveenga"},qE={n:"How many people do you need",when:"When should they come",rate:"what wage will you offer"};
+return[`Purinjidhu, ${n}${kT[f.kind]} ${tT[f.task]}. ${miss.map(k=>qT[k]).join(", ")}?`,`Got it, ${n}${kE(f.kind,f.n||1)} for ${f.task.toLowerCase()}. ${miss.map(k=>qE[k]).join(" and ")}?`]},
+confirm:f=>{const r=f.rate!=null?`₹${f.rate} rate-la `:"";return[`${whenT(f)}, ${f.n} ${kT[f.kind]}, ${r}thedaren. Sariya?`,`Searching for ${f.n} ${kE(f.kind,f.n)} ${whenE(f)}${f.rate!=null?` at ₹${f.rate}`:""}. Is that right?`]},
+low:(f,k)=>{const v=cv(k);return[`${v} nu sonneengala? Aama-na “Yes” thotunga, illa-na thirumba sollunga.`,`I’m not sure I heard the ${LBL[k]} right — did you say ${v}?`]},
+err:()=>["Konjam kaathu satham athigama irukku. Thirumba konjam methuva solreengala?","There’s a bit too much wind noise. Could you say that again slightly slower?"],
+editp:()=>["Sari — enna maathanum? Antha chip-a thottu sollunga, illa muzhusa thirumba sollunga.","Okay — what should change? Tap that chip and say just that part, or say it all again."],
+go:()=>["Sari! Pakkathula irukkura helpers-ku call, WhatsApp anuppuren. Konjam kaathirunga.","Great! Alerting nearby helpers now. Please wait a moment."],
+none:()=>["Ippo yarum free-a illa. Neram maathi paakalaama?","No one nearby is free for that. Want to try a different time?"],
+done:(f,names)=>{const n=names.length,l=names.length>1?names.slice(0,-1).join(", ")+" and "+names.slice(-1):names[0],w=whenE(f);
+return[`Nalla seithi! ${n} per confirm aayiduchu${whenT(f)?", "+whenT(f):""}. ${l} ungal thottathukku varuvaanga. Call panna thotunga.`,`Good news! ${n} helper${n>1?"s":""} confirmed${w?" for "+w:""}. ${l} will reach your farm. Tap to call them.`]}};
+function say(key,a,silent){const[ta,en]=LN[key](S.f,a);const ta_=S.lang==="ta";S.bubble={p:ta_?ta:en,s:ta_?en:""};if(!silent)speak(S.bubble.p)}
+function speak(x){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(x);u.lang="en-IN";u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
+// ---- Chip values
+function cv(k){const f=S.f;if(k==="task")return f.task||"";if(k==="n")return f.n!=null?`${f.n} ${f.kind==="worker"?(f.n>1?"Workers":"Worker"):f.kind[0].toUpperCase()+f.kind.slice(1)}`:"";
+if(k==="when")return f.when||"";if(k==="loc")return f.task?`${f.vil||"Arasur"}, within ${f.km||5} km`:"";
+return f.rate!=null?(f.kind==="worker"?`₹${f.rate}/person`:`₹${f.rate}`):(f.task&&f.kind!=="worker"?"Quote on call":"")}
+const CL={task:"Task",n:"People / Equipment",when:"When",loc:"Location",rate:"Offered Rate"};
+const cf=(k,c)=>typeof c==="number"?(["n","when","rate"].includes(k)?c:1):(c&&c[k]!=null?c[k]:.95);
+// ---- Core flow
+function handle(text,conf){
+if(["live","done","matching","none"].includes(S.stage))reset(true);
+S.tx=text;S.norm=norm(text);S.cfl=typeof conf==="number"?conf:conf?Math.min(...Object.values(conf)):null;
+const p=parse(text);
+if(S.edit){const k=S.edit;if(k==="when"&&/^\s*\d{1,2}\s*$/.test(text))Object.assign(p,parse(text+" oclock"));
+if(k==="rate"&&p.rate==null){const m=text.match(/\d+/);if(m)p.rate=+m[0]}if(k==="n"&&p.n==null){const m=text.match(/\d+/);if(m)p.n=+m[0]}
+merge(p,[k],conf);S.edit=null}else{S.lang=detect(text);merge(p,Object.keys(G),conf)}
+decide();render()}
+function merge(p,keys,conf){keys.forEach(k=>{if(G[k].some(x=>p[x]!==undefined)){G[k].forEach(x=>delete S.f[x]);G[k].forEach(x=>{if(p[x]!==undefined)S.f[x]=p[x]});S.conf[k]=cf(k,conf)}})}
+function decide(){const f=S.f,miss=[];
+if(!f.task){S.stage="ask";return say("ask")}
+if(f.kind==="worker"&&f.n==null)miss.push("n");if(!f.when)miss.push("when");if(f.kind==="worker"&&f.rate==null)miss.push("rate");
+if(miss.length){S.stage="clarify";return say("clarify",miss)}
+const low=["task","n","when","loc","rate"].find(k=>cv(k)&&S.conf[k]<.7);
+if(low){S.stage="low";S.lowK=low;return say("low",low)}
+S.stage="confirm";say("confirm")}
+function reset(keep){if(R)R.tm.forEach(clearTimeout);R=null;Object.assign(S,{f:{},conf:{},stage:"idle",edit:null,tx:"",norm:"",cfl:null});S.lang=S.lang;if(!keep){say("greet");render()}}
+// ---- Matching & live acceptance
+function dispatch(){const f=S.f,day=f.day||"today";
+const M=H.filter(h=>h.tags.includes(f.tag)&&(day==="today"?h.t:h.m)&&h.km<6).sort((a,b)=>a.km-b.km);
+if(!M.length){S.stage="none";say("none");return render()}
+const need=Math.min(f.n||1,M.length),al=M.slice(0,Math.min(need+1,M.length));
+R={need,al,st:{},done:false,tm:[]};al.forEach(h=>R.st[h.id]="Ringing");S.stage="live";render();
+R.tm.push(setTimeout(tick,2500),setTimeout(()=>{const h=R&&!R.done&&R.al.find(x=>x.id===S.me&&R.st[x.id]==="Ringing");if(h)accept(h.id)},25000))}
+function tick(){if(!R||R.done)return;const ring=R.al.filter(h=>R.st[h.id]==="Ringing"),acc=R.al.filter(h=>R.st[h.id]==="Accepted").length,hold=ring.some(h=>h.id===S.me)?1:0,c=ring.find(h=>h.id!==S.me);
+if(c&&acc<R.need-hold)accept(c.id);if(R&&!R.done)R.tm.push(setTimeout(tick,2200+Math.random()*1400))}
+function accept(id){if(!R||R.done||R.st[id]!=="Ringing")return;R.st[id]="Accepted";const a=R.al.filter(h=>R.st[h.id]==="Accepted");
+if(a.length>=R.need){R.done=true;R.al.forEach(h=>{if(R.st[h.id]==="Ringing")R.st[h.id]="Filled elsewhere"});R.tm.forEach(clearTimeout);S.stage="done";S.lang=S.lang;say("done",a.map(h=>h.name))}renderAll()}
+function decline(id){if(R&&!R.done&&R.st[id]==="Ringing"){R.st[id]="Declined";renderAll()}}
+// ---- Voice input
+const bars=[...Array(28)].map(()=>"<i></i>").join("");$("#wave").innerHTML=bars;
+function setL(on,msg){S.listening=on;$("#mic").classList.toggle("on",on);clearInterval(wt);const b=[...document.querySelectorAll("#wave i")];
+if(on)wt=setInterval(()=>b.forEach(x=>x.style.height=(6+Math.random()*40)+"px"),110);else b.forEach(x=>x.style.height="6px");
+$("#mstat").textContent=msg||(on?"Listening… speak now":"Tap the mic and speak")}
+function listen(){
+if(S.listening&&rec){rec.stop();return}
+if(!SR){if(S.edit){$("#ev")&&$("#ev").focus();$("#mstat").textContent="No speech recognition here — type the new value";return}
+setL(true,"Simulating a voice request (this browser has no speech recognition)");setTimeout(()=>{setL(false);handle(SAMPLES[0][1])},2200);return}
+let fin="",c=1,er="";rec=new SR();rec.lang=$("#lang").value;rec.interimResults=true;rec.maxAlternatives=1;
+rec.onstart=()=>setL(true);
+rec.onresult=e=>{let it="";for(const r of e.results){if(r.isFinal){fin+=r[0].transcript+" ";c=Math.min(c,r[0].confidence||.9)}else it+=r[0].transcript}S.tx=fin+it;S.norm="";render()};
+rec.onerror=e=>er=e.error;
+rec.onend=()=>{setL(false);if(fin.trim())handle(fin.trim(),c);else if(er==="not-allowed"||er==="service-not-allowed"||er==="network")setL(false,"Mic unavailable here — pick a sample or type below");else{say("err");render()}};
+try{rec.start()}catch(e){setL(false)}}
+// ---- Rendering
+function render(){
+const b=S.bubble;$("#bubble").innerHTML=b?`<div class="who">SpeakFarm</div><div class="p">${esc(b.p)}</div>${b.s?`<div class="s">${esc(b.s)}</div>`:""}<button class="b o sm" data-act="replay" style="color:#fff;border-color:rgba(255,255,255,.5)">🔊 Replay</button>`:"";
+const tx=$("#tx");tx.hidden=!S.tx;tx.innerHTML=S.tx?`<div>🗣️ “${esc(S.tx)}”</div>${S.norm?`<div class="nm">Understood as: ${esc(S.norm)}</div>`:""}${S.cfl!=null?`<div class="nm">Speech confidence: ${Math.round(S.cfl*100)}%${S.cfl<.7?" — noisy, please check amber fields":""}</div>`:""}`:"";
+$("#chips").innerHTML=["task","n","when","loc","rate"].map(k=>{const v=cv(k),low=v&&S.conf[k]<.7;
+return`<button class="chip ${!v?"empty":""} ${low?"low":""}" data-act="chip" data-k="${k}"><small>${CL[k]}</small><b>${v?esc(v):"— tap to say"}</b>${low?"<small>⚠ unsure — tap to re-say</small>":""}</button>`}).join("");
+$("#edit").innerHTML=S.edit?`<div class="card edit"><b>Say new ${CL[S.edit]}:</b><input id="ev" placeholder="e.g. ${S.edit==="rate"?"600":S.edit==="when"?"8 am":"…"}"><button class="b" data-act="evmic">🎤</button><button class="b am" data-act="evok">OK</button><button class="b o" data-act="evx">✕</button></div>`:"";
+let q="";
+if(S.stage==="confirm")q=`<div class="row"><button class="b" style="min-height:64px;font-size:19px" data-act="go">✔ Confirm &amp; Find</button><button class="b o" style="min-height:64px" data-act="editv">✏️ Edit by Voice</button></div>`;
+else if(S.stage==="low")q=`<div class="card" style="border-color:var(--am)"><b>⚠ Is “${esc(cv(S.lowK))}” correct?</b><div class="row"><button class="b" data-act="yes">Yes ✓</button><button class="b am" data-act="again">Say again 🎤</button></div></div>`;
+else if(S.stage==="clarify"||S.stage==="ask")q=`<p class="hint">🎤 Tap the mic and answer just the missing part.</p>`;
+else if(S.stage==="none")q=`<button class="b am" style="width:100%" data-act="editv">Change time by voice</button>`;
+else if(S.stage==="live"&&R){const a=R.al.filter(h=>R.st[h.id]==="Accepted").length,w=R.al.some(h=>h.id===S.me&&R.st[h.id]==="Ringing");q=`<p class="hint">🔔 Alerts sent — ${a} of ${R.need} confirmed.${w?` ${H.find(h=>h.id===S.me).name} is ringing: switch to “I Am Free” to accept (auto-accepts in 25 s).`:""}</p>`}
+$("#q").innerHTML=q;
+$("#radar").innerHTML=S.stage==="matching"?`<div class="radar">${[[40,50],[120,40],[70,125],[135,115],[50,95],[100,75]].map(p=>`<span class="dot" style="left:${p[0]}px;top:${p[1]}px"></span>`).join("")}</div><p class="hint" style="text-align:center">Scanning 6 km around Arasur for free helpers…</p>`:"";
+$("#feed").innerHTML=R?R.al.map((h,i)=>{const s=R.st[h.id],c=s==="Ringing"?"R":s==="Accepted"?"A":"X";
+return`<div class="card hc"><div class="av">${h.name[0]}</div><div class="m"><div class="n">${h.name}</div><div class="sub">${h.skill}</div><div class="sub">${h.vil} · ${h.km} km · ${h.rate}</div><span class="tr">✔ Verified · ★ ${h.r} · ${h.j} jobs</span><div class="sub">${i%2?"💬 WhatsApp voice note":"📞 Voice call"} sent</div></div><span class="st ${c}">${s==="Ringing"?"🔔 Ringing":s==="Accepted"?"✓ Accepted":s}</span></div>`}).join(""):`<p class="hint">Speak a request and nearby free helpers will appear here.</p>`;
+const d=R&&R.done?R.al.filter(h=>R.st[h.id]==="Accepted"):[];
+$("#done").innerHTML=d.length?`<h2>✅ Confirmed — tap to call</h2>${d.map(h=>`<div class="card"><b>${h.name}</b> <span class="sub">${h.skill}</span><div class="cta"><a href="tel:+${h.tel}">📞 Call</a><a class="w" href="https://wa.me/${h.tel}" target="_blank" rel="noopener">💬 WhatsApp</a></div></div>`).join("")}<button class="b am" style="width:100%;margin-top:8px" data-act="reset">New request</button>`:"";
+}
+function renderH(){const h=H.find(x=>x.id===S.me),mine=R&&R.st[h.id];
+let rq=`<p class="hint">No requests yet. Switch to “I Need Help”, make a request, and it will ring here.</p>`;
+if(mine){const f=S.f,st=mine,rate=f.rate!=null?(f.kind==="worker"?`₹${f.rate}/person`:`₹${f.rate}`):"Quote on call";
+rq=`<div class="card"><b>🔔 ${esc(f.task)} · Ramasamy, Arasur</b><div class="sub">${f.n} ${kE(f.kind,f.n)} · ${esc(f.when)} · ${rate}</div><div class="sub">${h.km} km from you</div>`+
+(st==="Ringing"?`<div class="row"><button class="b" data-act="hacc">Accept Job ✓</button><button class="b o" data-act="hdec">Decline</button></div><button class="b o sm" data-act="halert">🔊 Play voice alert</button>`:`<div class="st ${st==="Accepted"?"A":"X"}" style="display:inline-block;margin-top:8px">${st==="Accepted"?"✓ Accepted — farmer notified":st}</div>`)+`</div>`}
+$("#hv").innerHTML=`<label class="lb" for="persona">I am</label><select id="persona">${H.map(x=>`<option value="${x.id}" ${x.id===S.me?"selected":""}>${x.name} — ${x.skill}</option>`).join("")}</select>
+<h2>My availability</h2><div class="row"><button class="b ${h.t?"":"o"}" data-act="ft">${h.t?"✅":"⬜"} Free Today</button><button class="b ${h.m?"":"o"}" data-act="fm">${h.m?"✅":"⬜"} Free Tomorrow</button></div>
+<p class="hint">${h.t||h.m?"🟢 Farmers nearby can find you.":"🔴 You’re marked busy and hidden from matches."}</p><h2>Incoming Requests</h2>${rq}`}
+function renderAll(){render();renderH()}
+// ---- Events
+const A={
+replay(){speak(S.bubble.p)},
+chip(e){S.edit=e.dataset.k;render();$("#ev")&&$("#ev").focus()},
+evmic(){listen()},evx(){S.edit=null;render()},
+evok(){const v=$("#ev").value.trim();if(v)handle(v)},
+go(){S.stage="matching";say("go");render();setTimeout(dispatch,2400)},
+editv(){S.stage="edit";say("editp");render();listen()},
+yes(){S.conf[S.lowK]=1;decide();render()},
+again(){S.edit=S.lowK;render();listen()},
+reset(){reset()},
+ft(){const h=H.find(x=>x.id===S.me);h.t=h.t?0:1;renderH()},fm(){const h=H.find(x=>x.id===S.me);h.m=h.m?0:1;renderH()},
+hacc(){accept(S.me)},hdec(){decline(S.me)},
+halert(){const f=S.f;speak(`Vanakkam ${H.find(x=>x.id===S.me).name}! ${f.task} work, ${whenE(f)}. Accept panneengala?`)}};
+document.addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(b&&A[b.dataset.act])A[b.dataset.act](b);
+const r=e.target.closest("[data-role]");if(r){document.querySelectorAll("[data-role]").forEach(x=>x.classList.toggle("on",x===r));$("#farmer").hidden=r.dataset.role!=="farmer";$("#helper").hidden=r.dataset.role!=="helper";renderAll();scrollTo(0,0)}});
+document.addEventListener("change",e=>{if(e.target.id==="persona"){S.me=+e.target.value;renderH()}});
+$("#mic").onclick=listen;
+$("#send").onclick=()=>{const v=$("#typed").value.trim();if(v){$("#typed").value="";handle(v)}};
+$("#typed").onkeydown=e=>{if(e.key==="Enter")$("#send").click()};
+$("#samples").innerHTML=`<option value="">▶ Simulate Sample Voice Request</option>`+SAMPLES.map((s,i)=>`<option value="${i}">${s[0]}</option>`).join("");
+$("#samples").onchange=e=>{const s=SAMPLES[e.target.value];e.target.value="";if(s){S.edit=null;handle(s[1],s[2])}};
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="ev")A.evok()});
+say("greet",null,true);renderAll();
+</script></body></html>
